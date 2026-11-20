@@ -11,14 +11,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class SerieController extends AbstractController
 {
-    #[Route('/serie', name: 'app_serie')]
-    public function index(): Response
-    {
-        return $this->render('serie/index.html.twig', [
-            'controller_name' => 'SerieController',
-        ]);
-    }
-
     #[Route('/series', name: 'serie_list')]
     public function list(SerieRepository $repo): Response
     {
@@ -47,10 +39,13 @@ final class SerieController extends AbstractController
 
 
 
-     #[Route('/serie/{id}', name: 'app_serie')]
+     #[Route('/serie/{id}', name: 'app_detailSerie')]
     public function serie(int $id, SerieRepository $repo): Response
     {
         $serie = $repo->find($id);
+        if($serie === null){
+            throw $this->createNotFoundException('ERREUR !');
+        }
         return $this->render('serie/serie.html.twig', [
             'serie' => $serie
         ]);

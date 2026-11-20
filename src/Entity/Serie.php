@@ -140,7 +140,6 @@ class Serie
         if (!$this->lesGenres->contains($lesGenre)) {
             $this->lesGenres->add($lesGenre);
         }
-
         return $this;
     }
 
