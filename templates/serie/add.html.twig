@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une série{% endblock %}
+
+{% block body %}
+        {{ form_start(form) }}
+            {{ form_row(form.titre) }}
+            {{ form_row(form.resume) }}
+            {{ form_row(form.premiereDiffusion) }}
+            {{ form_row(form.nbEpisodes) }}
+            {{ form_row(form.image) }}
+            {{ form_row(form.lePays) }}
+            {{ form_row(form.lesGenres) }}
+            <input type="submit" value = "sauvegarder">
+        {{ form_end(form) }}
+
+{% endblock %}

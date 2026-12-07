@@ -45,9 +45,22 @@ class Serie
     #[ORM\InverseJoinColumn(name: 'idGenre', referencedColumnName: 'id')]
     private Collection $lesGenres;
 
+    /**
+     * @var Collection<int, Personne>
+     */
+    #[ORM\ManyToMany(targetEntity: Acteur::class)]
+    #[ORM\JoinColumn(name: "idSerie", referencedColumnName :"id")]
+    #[ORM\InverseJoinColumn(name: 'idActeur', referencedColumnName: 'id')]
+    private Collection $lesActeurs;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: "idRealisateur", referencedColumnName :"id")]
+    private ?Personne $unRealisateur = null;
+
     public function __construct()
     {
         $this->lesGenres = new ArrayCollection();
+        $this->lesActeurs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -146,6 +159,42 @@ class Serie
     public function removeLesGenres(Genre $lesGenre): static
     {
         $this->lesGenres->removeElement($lesGenre);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Personne>
+     */
+    public function getLesActeurs(): Collection
+    {
+        return $this->lesActeurs;
+    }
+
+    public function addLesActeur(Personne $lesActeur): static
+    {
+        if (!$this->lesActeurs->contains($lesActeur)) {
+            $this->lesActeurs->add($lesActeur);
+        }
+
+        return $this;
+    }
+
+    public function removeLesActeur(Personne $lesActeur): static
+    {
+        $this->lesActeurs->removeElement($lesActeur);
+
+        return $this;
+    }
+
+    public function getUnRealisateur(): ?Personne
+    {
+        return $this->unRealisateur;
+    }
+
+    public function setUnRealisateur(?Personne $unRealisateur): static
+    {
+        $this->unRealisateur = $unRealisateur;
 
         return $this;
     }
