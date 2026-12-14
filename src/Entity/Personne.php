@@ -6,6 +6,8 @@ use App\Repository\PersonneRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+use function PHPSTORM_META\type;
+
 #[ORM\Entity(repositoryClass: PersonneRepository::class)]
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'type', type: 'string')]
@@ -67,5 +69,7 @@ abstract class Personne
 
         return $this;
     }
+
+    abstract public function getInfoComplementaire(): string;
 
 }

@@ -23,4 +23,12 @@ class Acteur extends Personne
 
         return $this;
     }
+
+    public function getInfoComplementaire(): string
+    {
+        if ($this->anneeDebutCarriere === null) {
+            return 'Début de carrière : Non renseigné';
+        }
+        return 'Début de carrière : ' . $this->anneeDebutCarriere;
+    }
 }

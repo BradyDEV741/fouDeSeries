@@ -10,7 +10,7 @@
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        {% endblock %}use App\Entity\Serie;
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
         {% if frankenphp_hot_reload %}
@@ -28,10 +28,10 @@
                             <a class="nav-link active" aria-current="page" href="/home">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="{{path('serie_tri')}}">Page2</a>
+                            <a class="nav-link active" aria-current="page" href="{{path('serie_tri')}}">Série</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="{{path('serie_list')}}">Page3</a>
+                            <a class="nav-link active" aria-current="page" href="{{path('serie_list')}}">Liste des séries</a>
                         </li>
                     </ul>
                 </div>

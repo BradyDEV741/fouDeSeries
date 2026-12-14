@@ -22,4 +22,12 @@ class Realisateur extends Personne
 
         return $this;
     }
+
+     public function getInformationComplementaire(): string
+    {
+        if ($this->nbRealisation === null) {
+            return 'Pas de réalisation';
+        }
+        return 'Début de carrière : ' . $this->nbRealisation;
+    }
 }
